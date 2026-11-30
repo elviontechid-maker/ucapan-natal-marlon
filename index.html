@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ElvionMag — Edisi Spesial Natal 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-arcade: #e63946;
+      --red-dark: #b51724;
+      --cream-cabinet: #fff8eb;
+      --gold-accent: #f4a261;
+      --gold-luxury: #c59b48;
+      --paper-bg: #faf6ee;
+      --paper-edge: #ede4d3;
+      --ink-dark: #1d1a16;
+      --ink-muted: #5c5346;
+      --forest-deep: #143625;
+      --burgundy: #6e1e2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1f4030 0%, #0d1f17 100%);
+      color: var(--ink-dark);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ================= STAGE 1: MESIN CAPIT ARCADE LUCU ================= */
+    #clawStage {
+      width: 100%;
+      max-width: 440px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #clawStage.fade-out {
+      opacity: 0;
+      transform: scale(0.92) translateY(-20px);
+      pointer-events: none;
+    }
+
+    .arcade-cabinet {
+      width: 100%;
+      background: var(--red-arcade);
+      border-radius: 28px 28px 20px 20px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 4px 0 rgba(255, 255, 255, 0.3);
+      border: 4px solid #8f111c;
+    }
+
+    .awning {
+      background: repeating-linear-gradient(
+        90deg,
+        #ffffff 0px,
+        #ffffff 22px,
+        #d62828 22px,
+        #d62828 44px
+      );
+      height: 36px;
+      border-radius: 16px 16px 8px 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marquee-sign {
+      background: #1d1a16;
+      color: #ffd166;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 99px;
+      border: 2px solid #ffd166;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .led-banner {
+      background: #141414;
+      color: #4cc9f0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 2px solid #333;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-box {
+      position: relative;
+      height: 325px;
+      background: linear-gradient(180deg, #dff4ff 0%, #bde0fe 76%, #f4a261 76%, #e76f51 100%);
+      border-radius: 14px;
+      border: 4px solid #8f111c;
+      overflow: hidden;
+      box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Rel & Capit */
+    .rail {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      right: 10px;
+      height: 8px;
+      background: #555;
+      border-radius: 4px;
+    }
+
+    .claw-assembly {
+      position: absolute;
+      top: 10px;
+      left: 55%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 0.15s ease-out;
+      z-index: 6;
+    }
+
+    .claw-assembly.carriage-slide {
+      transition: left 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .claw-motor {
+      width: 34px;
+      height: 22px;
+      background: #ffd166;
+      border: 3px solid #1d1a16;
+      border-radius: 6px;
+    }
+
+    .claw-rope {
+      width: 5px;
+      height: 24px;
+      background: #333;
+      transition: height 0.55s cubic-bezier(0.34, 1.3, 0.64, 1);
+    }
+
+    .claw-head {
+      position: relative;
+      width: 56px;
+      height: 36px;
+    }
+
+    .claw-arm {
+      position: absolute;
+      top: 0;
+      width: 18px;
+      height: 34px;
+      border: 4px solid #333;
+      border-top: none;
+      transition: transform 0.25s ease;
+    }
+
+    .claw-arm.left {
+      left: 6px;
+      border-right: none;
+      border-radius: 0 0 0 14px;
+      transform-origin: top right;
+      transform: rotate(18deg);
+    }
+
+    .claw-arm.right {
+      right: 6px;
+      border-left: none;
+      border-radius: 0 0 14px 0;
+      transform-origin: top left;
+      transform: rotate(-18deg);
+    }
+
+    .claw-assembly.grabbing .claw-arm.left {
+      transform: rotate(-8deg);
+    }
+
+    .claw-assembly.grabbing .claw-arm.right {
+      transform: rotate(8deg);
+    }
+
+    /* Lubang Drop Hadiah (Prize Chute) di sisi kiri */
+    .prize-chute {
+      position: absolute;
+      bottom: 12px;
+      left: 10px;
+      width: 72px;
+      height: 76px;
+      background: linear-gradient(180deg, #2b2d42 0%, #14151f 100%);
+      border: 3px solid #1d1a16;
+      border-radius: 10px 10px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 6px;
+      box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.75);
+      z-index: 2;
+    }
+
+    .chute-label {
+      background: #ffd166;
+      color: #1d1a16;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .chute-arrow {
+      color: #06d6a0;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      animation: bounceDown 1s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* Kado di dalam mesin (di sebelah kanan chute) */
+    .prizes-floor {
+      position: absolute;
+      bottom: 14px;
+      left: 90px;
+      right: 10px;
+      height: 85px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .prize-item {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      border: 3px solid #1d1a16;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.35s ease;
+      position: relative;
+      user-select: none;
+      z-index: 4;
+    }
+
+    .prize-item .emoji {
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .prize-iphone { background: #a8dadc; color: #1d3557; }
+    .prize-money { background: #b7e4c7; color: #1b4332; }
+    .prize-card { background: #ffd166; color: #6e1e2a; animation: pulseGift 1.6s infinite; }
+    .prize-card.grabbed {
+      animation: none !important;
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.95), 0 6px 12px rgba(0,0,0,0.25);
+      z-index: 8;
+    }
+    .prize-gold { background: #ffcad4; color: #590d22; }
+
+    @keyframes pulseGift {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Panel Kontrol Arcade */
+    .control-deck {
+      background: var(--cream-cabinet);
+      margin-top: 12px;
+      border-radius: 16px;
+      padding: 14px;
+      border: 3px solid #8f111c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .coin-slot {
+      background: #1d1a16;
+      color: #ffd166;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .coin-slot strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #06d6a0;
+    }
+
+    .dpad-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .arcade-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: 3px solid #1d1a16;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+      user-select: none;
+    }
+
+    .arcade-btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-move {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #4cc9f0;
+      color: #1d1a16;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 0 #1d1a16;
+    }
+
+    .btn-drop {
+      padding: 0 18px;
+      height: 52px;
+      border-radius: 99px;
+      background: #e63946;
+      color: #fff;
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      box-shadow: 0 5px 0 #1d1a16;
+    }
+
+    .btn-drop:disabled, .btn-move:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ================= STAGE 2: ELVIONMAG EDITORIAL ELEGAN ================= */
+    #magStage {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      padding: 16px;
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #magStage.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mag-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #f3e9d2;
+    }
+
+    .mag-brand-pill {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(197, 155, 72, 0.5);
+      padding: 6px 14px;
+      border-radius: 99px;
+      color: #f3d79b;
+    }
+
+    .music-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .magazine-spread {
+      background: var(--paper-bg);
+      border-radius: 6px 18px 18px 6px;
+      box-shadow:
+        -8px 0 0 #d8ccb8,
+        -14px 8px 28px rgba(0, 0, 0, 0.55),
+        inset 12px 0 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #d5c7b2;
+      min-height: 560px;
+      padding: 26px 24px 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .mag-page {
+      display: none;
+      animation: pageFade 0.45s ease;
+    }
+
+    .mag-page.active {
+      display: block;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Typography Editorial */
+    .masthead {
+      text-align: center;
+      border-bottom: 2px solid var(--ink-dark);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .masthead-sub {
+      font-size: 0.68rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .masthead-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.05;
+      color: var(--ink-dark);
+      margin-top: 2px;
+    }
+
+    .cover-hero {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 290px;
+      border: 1px solid #cbbba0;
+      margin-bottom: 14px;
+    }
+
+    .cover-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .cover-headline-box {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(15, 13, 10, 0.92), transparent);
+      color: #fff;
+      padding: 28px 16px 14px;
+    }
+
+    .cover-headline-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .cover-headline-box p {
+      font-size: 0.8rem;
+      color: #e6dccb;
+      margin-top: 4px;
+    }
+
+    .cover-footer-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      border-top: 1px solid #d5c7b2;
+      padding-top: 10px;
+    }
+
+    /* Halaman Artikel & Ucapan Marlon */
+    .rubric-header {
+      border-bottom: 1px solid #cbbba0;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .rubric-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+      text-transform: uppercase;
+    }
+
+    .rubric-page-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .editorial-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-dark);
+      margin-bottom: 12px;
+    }
+
+    .letter-card {
+      background: #fffdf9;
+      border-left: 3px solid var(--gold-luxury);
+      padding: 16px;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .letter-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      line-height: 1.55;
+      color: #26221c;
+    }
+
+    .letter-sign {
+      margin-top: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      text-align: right;
+    }
+
+    /* Galeri Polaroid + Deskripsi */
+    .gallery-subhint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .polaroid-card {
+      background: #fff;
+      padding: 7px 7px 10px;
+      border: 1px solid #dfd3c0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-3px) rotate(1deg);
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      height: 105px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .polaroid-caption {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--burgundy);
+      margin-bottom: 2px;
+    }
+
+    .polaroid-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Halaman Ramalan & Kupon */
+    .forecast-item {
+      background: #fffdf9;
+      border: 1px solid #dfd3c0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .forecast-item h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      color: var(--forest-deep);
+      margin-bottom: 4px;
+    }
+
+    .forecast-item p {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .coupon-box {
+      border: 2px dashed var(--burgundy);
+      background: #fff8f6;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-top: 12px;
+      position: relative;
+    }
+
+    .coupon-box h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--burgundy);
+    }
+
+    .coupon-box p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 4px 0 10px;
+    }
+
+    .btn-claim {
+      background: var(--forest-deep);
+      color: #f3d79b;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-claim.claimed {
+      background: var(--burgundy);
+      color: #fff;
+    }
+
+    /* Tombol Replay / Main Mesin Capit Lagi di Akhir */
+    .replay-section {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .btn-replay-claw {
+      width: 100%;
+      background: transparent;
+      color: var(--ink-dark);
+      border: 1.5px solid #cbbba0;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-replay-claw:hover {
+      background: #efe7d6;
+      border-color: var(--burgundy);
+    }
+
+    /* Navigasi Majalah */
+    .mag-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #d5c7b2;
+    }
+
+    .nav-btn {
+      background: var(--ink-dark);
+      color: #faf6ee;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbbba0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--burgundy);
+      transform: scale(1.25);
+    }
+
+    /* Modal Foto */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 10, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .photo-modal.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      background: var(--paper-bg);
+      max-width: 380px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      border: 1px solid #cbbba0;
+    }
+
+    .modal-inner img {
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .modal-inner p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-dark);
+    }
+
+    .modal-close {
+      margin-top: 12px;
+      background: var(--burgundy);
+      color: #fff;
+      border: none;
+      padding: 7px 18px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- AUDIO LOKAL (Hanya diputar saat masuk ke bagian ucapan majalah) -->
+  <audio id="bgMusic" src="assets/musik.mp3" loop preload="auto"></audio>
+
+  <!-- TAHAP 1: MESIN CAPIT KADO NATAL -->
+  <section id="clawStage">
+    <div class="arcade-cabinet">
+      <div class="awning">
+        <div class="marquee-sign">🎄 SANTA CLAW MACHINE 🎄</div>
+      </div>
+
+      <div class="led-banner" id="ledText">
+        Arahkan capit ke hadiah & tekan DROP!
+      </div>
+
+      <div class="glass-box" id="glassBox">
+        <div class="rail"></div>
+
+        <div class="claw-assembly" id="claw">
+          <div class="claw-motor"></div>
+          <div class="claw-rope" id="clawRope"></div>
+          <div class="claw-head">
+            <div class="claw-arm left"></div>
+            <div class="claw-arm right"></div>
+          </div>
+        </div>
+
+        <!-- Lubang Keluar Hadiah (Prize Chute) -->
+        <div class="prize-chute" id="prizeChute">
+          <span class="chute-label">PRIZE OUT</span>
+          <span class="chute-arrow">⬇</span>
+        </div>
+
+        <div class="prizes-floor">
+          <div class="prize-item prize-iphone" id="prize0">
+            <span class="emoji">📱</span>
+            <span>iPhone 17</span>
+          </div>
+          <div class="prize-item prize-money" id="prize1">
+            <span class="emoji">💸</span>
+            <span>Saldo 5 Jt</span>
+          </div>
+          <div class="prize-item prize-card" id="prize2">
+            <span class="emoji">💌</span>
+            <span>Ucapan Natal</span>
+          </div>
+          <div class="prize-item prize-gold" id="prize3">
+            <span class="emoji">💍</span>
+            <span>Emas 10gr</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-deck">
+        <div class="coin-slot">
+          KOIN
+          <strong id="coinCount">3</strong>
+        </div>
+
+        <div class="dpad-group">
+          <button class="arcade-btn btn-move" id="btnLeft" type="button" aria-label="Geser Kiri">◀</button>
+          <button class="arcade-btn btn-move" id="btnRight" type="button" aria-label="Geser Kanan">▶</button>
+        </div>
+
+        <button class="arcade-btn btn-drop" id="btnDrop" type="button">DROP!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAHAP 2: ELVIONMAG EDISI SPESIAL NATAL -->
+  <main id="magStage">
+    <div class="mag-topbar">
+      <span class="mag-brand-pill">✦ ELVION MAG • DEC 2026</span>
+      <button class="music-pill" id="btnMusicToggle" type="button">
+        <span id="musicIcon">🔊</span>
+        <span id="musicStatus">Musik Aktif</span>
+      </button>
+    </div>
+
+    <article class="magazine-spread">
+      <!-- HALAMAN 1: COVER MAJALAH -->
+      <div class="mag-page active" data-page="0">
+        <header class="masthead">
+          <div class="masthead-sub">Christmas Collector's Issue • Vol. 12</div>
+          <h1 class="masthead-title">ELVION MAG</h1>
+        </header>
+
+        <div class="cover-hero">
+          <span class="cover-tag">Edisi Khusus</span>
+          <img src="images/foto1.jpeg" alt="Sampul Utama Natal" />
+          <div class="cover-headline-box">
+            <h2>Selamat Hari Natal, Kesayangan! 🎄</h2>
+            <p>Edisi eksklusif tentang cinta, tawa, dan cerita indah kita di penghujung tahun.</p>
+          </div>
+        </div>
+
+        <div class="cover-footer-strip">
+          <span><strong>DARI:</strong> MARLON</span>
+          <span>25 DESEMBER 2026</span>
+        </div>
+      </div>
+
+      <!-- HALAMAN 2: SURAT UTAMA MARLON (BAGIAN 1) -->
+      <div class="mag-page" data-page="1">
+        <div class="rubric-header">
+          <span class="rubric-tag">Editorial Utama</span>
+          <span class="rubric-page-num">HAL. 01</span>
+        </div>
+
+        <h2 class="editorial-title">Tentang Hadirmu di Setiap Hariku</h2>
+
+        <div class="letter-card">
+          <p>
+            “Aku seneng banget bisa punya kamu di hidupku. Terima kasih sudah selalu jadi bagian dari hari-hariku. Semoga kita bisa terus sama-sama, saling nemenin, saling ngerti, dan punya lebih banyak cerita serta kenangan indah ke depannya. 🫶🏻”
+          </p>
+          <div class="letter-sign">— Marlon</div>
+        </div>
+
+        <div class="forecast-item">
+          <h4>Catatan Redaksi Natal</h4>
+          <p>
+            Setelah melewati seleksi mesin capit Sinterklas (dan merelakan iPhone 17), akhirnya kamu berhasil menjatuhkan hadiah paling berharga tahun ini ke kotak pengambilan: doa dan kasih sayang penuh dari Marlon.
+          </p>
+        </div>
+      </div>
+
+      <!-- HALAMAN 3: GALERI MOMEN KITA (DENGAN DESKRIPSI DI SEMUA FOTO) -->
+      <div class="mag-page" data-page="2">
+        <div class="rubric-header">
+          <span class="rubric-tag">Galeri Kenangan</span>
+          <span class="rubric-page-num">HAL. 02</span>
+        </div>
+
+        <h2 class="editorial-title">Potret Terbaik Sepanjang Tahun</h2>
+        <p class="gallery-subhint">Ketuk tiap foto untuk membaca cerita lengkapnya</p>
+
+        <div class="polaroid-grid">
+          <div class="polaroid-card"
+               data-img="images/foto1.jpeg"
+               data-title="Cerita #01 • Awal Kebersamaan"
+               data-cap="Momen favorit yang selalu bikin senyum sendiri tiap kali dilihat ulang. Terima kasih sudah jadi alasan bahagiaku.">
+            <img src="images/foto1.jpeg" alt="Foto Kenangan 1" />
+            <div class="polaroid-caption">Cerita #01</div>
+            <div class="polaroid-desc">Momen favorit yang selalu bikin senyum tiap diingat lagi.</div>
+          </div>
+
+          <div class="polaroid-card"
+               data-img="images/foto2.jpeg"
+               data-title="Cerita #02 • Selalu Saling Nemenin"
+               data-cap="Terima kasih sudah selalu ada dan nemenin di setiap langkah maupun suasana hari-hariku sepanjang tahun ini.">
+            <img src="images/foto2.jpeg" alt="Foto Kenangan 2" />
+            <div class="polaroid-caption">Cerita #02</div>
+            <div class="polaroid-desc">Selalu nemenin di setiap langkah dan suasana hari-hariku.</div>
+          </div>
+
+          <div class="polaroid-card"
+               data-img="images/foto3.jpeg"
+               data-title="Cerita #03 • Tawa & Cerita Kita"
+               data-cap="Salah satu hari paling seru bareng kamu—obrolan sederhana yang selalu terasa hangat dan nggak pernah membosankan.">
+            <img src="images/foto3.jpeg" alt="Foto Kenangan 3" />
+            <div class="polaroid-caption">Cerita #03</div>
+            <div class="polaroid-desc">Obrolan hangat dan tawa seru yang nggak pernah membosankan.</div>
+          </div>
+
+          <div class="polaroid-card"
+               data-img="images/foto4.jpeg"
+               data-title="Cerita #04 • Menuju Babak Baru"
+               data-cap="Semoga ke depannya kita makin saling mengerti dan terus mengoleksi lebih banyak kenangan indah bersama.">
+            <img src="images/foto4.jpeg" alt="Foto Kenangan 4" />
+            <div class="polaroid-caption">Cerita #04</div>
+            <div class="polaroid-desc">Menuju lebih banyak cerita dan kenangan indah ke depannya.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN 4: HARAPAN NATAL, KUPON & LIHAT ULANG / MAIN MESIN CAPIT -->
+      <div class="mag-page" data-page="3">
+        <div class="rubric-header">
+          <span class="rubric-tag">Harapan & Penutup</span>
+          <span class="rubric-page-num">HAL. 03</span>
+        </div>
+
+        <h2 class="editorial-title">Enjoy Your Christmas, Love! 🎄</h2>
+
+        <div class="letter-card">
+          <p>
+            “Semoga Natal tahun ini membawa banyak kebahagiaan buat kamu. Aku bersyukur banget bisa jalanin banyak hal sama kamu. Semoga ke depannya kita makin baik, makin ngerti satu sama lain, dan nggak pernah kehabisan cerita. Enjoy your Christmas, love! 🎄”
+          </p>
+          <div class="letter-sign">— Dengan Cinta, Marlon</div>
+        </div>
+
+        <div class="coupon-box">
+          <h4>🎟️ KUPON SPESIAL NATAL</h4>
+          <p>Berlaku untuk 1x Dinner / Ngedate Natal Bebas Request</p>
+          <button class="btn-claim" id="btnClaimCoupon" type="button">Klaim Kupon Sekarang</button>
+        </div>
+
+        <div class="replay-section">
+          <button class="btn-replay-claw" id="btnReplayClaw" type="button">
+            🕹️ Lihat Ulang / Main Mesin Capit Lagi
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGASI BAWAH MAJALAH -->
+      <nav class="mag-nav">
+        <button class="nav-btn" id="btnPrevPage" type="button" disabled>← Sebelumnya</button>
+        <div class="page-dots" id="pageDots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button class="nav-btn" id="btnNextPage" type="button">Berikutnya →</button>
+      </nav>
+    </article>
+  </main>
+
+  <!-- MODAL ZOOM FOTO -->
+  <div class="photo-modal" id="photoModal">
+    <div class="modal-inner">
+      <img id="modalImg" src="" alt="Detail Foto" />
+      <div class="modal-title" id="modalTitle"></div>
+      <p id="modalCaption"></p>
+      <button class="modal-close" id="btnCloseModal" type="button">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    /* ================= EFEK SALJU ================= */
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 65; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1.2,
+        d: Math.random() * 1 + 0.4
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > canvas.height) {
+          f.y = -5;
+          f.x = Math.random() * canvas.width;
+        }
+      }
+      ctx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    /* ================= AUDIO & SFX ================= */
+    const bgMusic = document.getElementById('bgMusic');
+
+    function startBackgroundMusic() {
+      bgMusic.play().then(() => {
+        document.getElementById('musicIcon').textContent = '🔊';
+        document.getElementById('musicStatus').textContent = 'Musik Aktif';
+      }).catch(() => {
+        document.getElementById('musicIcon').textContent = '🔇';
+        document.getElementById('musicStatus').textContent = 'Putar Musik';
+      });
+    }
+
+    function beep(freq = 520, duration = 0.08) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    /* ================= LOGIKA MESIN CAPIT ================= */
+    const clawStage = document.getElementById('clawStage');
+    const magStage = document.getElementById('magStage');
+    const glassBox = document.getElementById('glassBox');
+    const claw = document.getElementById('claw');
+    const clawRope = document.getElementById('clawRope');
+    const ledText = document.getElementById('ledText');
+    const coinCountEl = document.getElementById('coinCount');
+    const btnLeft = document.getElementById('btnLeft');
+    const btnRight = document.getElementById('btnRight');
+    const btnDrop = document.getElementById('btnDrop');
+    const prizeChute = document.getElementById('prizeChute');
+
+    let clawPos = 55;
+    let coins = 3;
+    let isDropping = false;
+
+    function updateClawPos() {
+      claw.style.left = clawPos + '%';
+    }
+
+    function getClosestPrizeIndex() {
+      const glassRect = glassBox.getBoundingClientRect();
+      const clawCenterX = glassRect.left + (glassRect.width * (clawPos / 100));
+      let closestIdx = 0;
+      let minDiff = Infinity;
+
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('prize' + i);
+        const rect = el.getBoundingClientRect();
+        const itemCenterX = rect.left + rect.width / 2;
+        const diff = Math.abs(clawCenterX - itemCenterX);
+        if (diff < minDiff) {
+          minDiff = diff;
+          closestIdx = i;
+        }
+      }
+      return { index: closestIdx, distance: minDiff };
+    }
+
+    btnLeft.addEventListener('click', () => {
+      if (isDropping) return;
+      beep(440, 0.06);
+      clawPos = Math.max(26, clawPos - 10);
+      updateClawPos();
+    });
+
+    btnRight.addEventListener('click', () => {
+      if (isDropping) return;
+      beep(480, 0.06);
+      clawPos = Math.min(88, clawPos + 10);
+      updateClawPos();
+    });
+
+    btnDrop.addEventListener('click', () => {
+      if (isDropping) return;
+      isDropping = true;
+      btnLeft.disabled = true;
+      btnRight.disabled = true;
+      btnDrop.disabled = true;
+
+      coins = Math.max(0, coins - 1);
+      coinCountEl.textContent = coins;
+      beep(620, 0.12);
+      ledText.textContent = 'Menurunkan capit... tahan napas!';
+
+      const target = getClosestPrizeIndex();
+
+      // 1. Turunkan tali capit
+      setTimeout(() => {
+        clawRope.style.height = '195px';
+      }, 150);
+
+      // 2. Capit menjepit hadiah
+      setTimeout(() => {
+        claw.classList.add('grabbing');
+        beep(320, 0.1);
+
+        if (target.index === 2 && target.distance <= 52) {
+          const cardPrize = document.getElementById('prize2');
+          const glassRect = glassBox.getBoundingClientRect();
+          const chuteRect = prizeChute.getBoundingClientRect();
+          const cardRect = cardPrize.getBoundingClientRect();
+
+          // Hitung posisi X sebelum kotak digeser supaya akurat ke tengah lubang PRIZE OUT
+          const chuteCenterPct = ((chuteRect.left + chuteRect.width / 2 - glassRect.left) / glassRect.width) * 100;
+          const shiftX = (chuteRect.left + chuteRect.width / 2) - (cardRect.left + cardRect.width / 2);
+
+          // Matikan animasi pulseGift agar transform JS berjalan mulus
+          cardPrize.classList.add('grabbed');
+          cardPrize.style.animation = 'none';
+          void cardPrize.offsetWidth;
+
+          ledText.textContent = 'Dapet Ucapan Natal! Mengantar ke lubang... 🎁';
+
+          // Angkat kotak Ucapan Natal ke atas bersama capit
+          clawRope.style.height = '24px';
+          cardPrize.style.transition = 'transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1)';
+          cardPrize.style.transform = 'translate(0px, -172px) scale(1.08) rotate(-4deg)';
+          beep(720, 0.18);
+
+          // Geser capit + kado ke atas lubang PRIZE OUT di sisi kiri
+          setTimeout(() => {
+            claw.classList.add('carriage-slide');
+            clawPos = chuteCenterPct;
+            updateClawPos();
+
+            cardPrize.style.transition = 'transform 0.75s cubic-bezier(0.25, 1, 0.5, 1)';
+            cardPrize.style.transform = `translate(${shiftX}px, -172px) scale(1.08) rotate(3deg)`;
+
+            // Lepaskan capit & jatuhkan hadiah masuk ke dalam lubang chute!
+            setTimeout(() => {
+              claw.classList.remove('grabbing');
+              beep(860, 0.22);
+              ledText.textContent = 'Kado masuk lubang! Membuka majalah spesial... 🎉';
+
+              cardPrize.style.transition = 'transform 0.5s cubic-bezier(0.55, 0.05, 0.68, 0.19), opacity 0.45s ease';
+              cardPrize.style.transform = `translate(${shiftX}px, 16px) scale(0.65) rotate(-18deg)`;
+              cardPrize.style.opacity = '0';
+
+              // Transisi ke halaman Majalah & mulai putar assets/musik.mp3
+              setTimeout(() => {
+                clawStage.classList.add('fade-out');
+                setTimeout(() => {
+                  clawStage.style.display = 'none';
+                  magStage.style.display = 'block';
+                  requestAnimationFrame(() => magStage.classList.add('visible'));
+                  startBackgroundMusic();
+                }, 550);
+              }, 680);
+            }, 820);
+          }, 620);
+
+        } else {
+          // Prank jika mengincar hadiah lain atau meleset
+          const targetEl = document.getElementById('prize' + target.index);
+          const isCloseEnough = target.distance <= 45;
+
+          if (isCloseEnough) {
+            targetEl.style.transform = 'translateY(-48px)';
+          }
+          clawRope.style.height = '135px';
+
+          setTimeout(() => {
+            claw.classList.remove('grabbing');
+            if (isCloseEnough) {
+              targetEl.style.transform = 'translateY(0)';
+            }
+            clawRope.style.height = '24px';
+            beep(210, 0.2);
+
+            if (coins === 0) {
+              coins = 1;
+              coinCountEl.textContent = coins;
+              ledText.textContent = 'Koin habis! Bonus 1 koin gratis — coba capit Ucapan Natal 💌';
+            } else {
+              ledText.textContent = isCloseEnough
+                ? 'Yah licin banget! Coba arahkan ke Ucapan Natal 💌'
+                : 'Meleset! Geser capit pas di atas Ucapan Natal 💌';
+            }
+
+            isDropping = false;
+            btnLeft.disabled = false;
+            btnRight.disabled = false;
+            btnDrop.disabled = false;
+          }, 700);
+        }
+      }, 750);
+    });
+
+    /* ================= LOGIKA MAJALAH & MUSIK ================= */
+    const pages = document.querySelectorAll('.mag-page');
+    const dots = document.querySelectorAll('.dot');
+    const btnPrevPage = document.getElementById('btnPrevPage');
+    const btnNextPage = document.getElementById('btnNextPage');
+    let currentPage = 0;
+
+    function showPage(index) {
+      pages.forEach((p, i) => p.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      btnPrevPage.disabled = index === 0;
+      btnNextPage.disabled = index === pages.length - 1;
+      beep(540, 0.05);
+    }
+
+    btnPrevPage.addEventListener('click', () => {
+      if (currentPage > 0) {
+        currentPage--;
+        showPage(currentPage);
+      }
+    });
+
+    btnNextPage.addEventListener('click', () => {
+      if (currentPage < pages.length - 1) {
+        currentPage++;
+        showPage(currentPage);
+      }
+    });
+
+    // Toggle Musik di halaman Majalah
+    const btnMusicToggle = document.getElementById('btnMusicToggle');
+    btnMusicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        document.getElementById('musicIcon').textContent = '🔊';
+        document.getElementById('musicStatus').textContent = 'Musik Aktif';
+      } else {
+        bgMusic.pause();
+        document.getElementById('musicIcon').textContent = '🔇';
+        document.getElementById('musicStatus').textContent = 'Musik Jeda';
+      }
+    });
+
+    // Klaim Kupon
+    const btnClaimCoupon = document.getElementById('btnClaimCoupon');
+    btnClaimCoupon.addEventListener('click', () => {
+      btnClaimCoupon.classList.add('claimed');
+      btnClaimCoupon.textContent = '✓ Terklaim! Screenshot & Kirim ke Marlon';
+      beep(880, 0.15);
+    });
+
+    // Lihat Ulang / Main Mesin Capit Lagi
+    document.getElementById('btnReplayClaw').addEventListener('click', () => {
+      beep(500, 0.1);
+
+      // Jeda musik saat kembali ke mesin capit
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+
+      // Reset kondisi mesin capit
+      coins = 3;
+      coinCountEl.textContent = coins;
+      isDropping = false;
+      clawPos = 55;
+      claw.classList.remove('carriage-slide', 'grabbing');
+      updateClawPos();
+      clawRope.style.height = '24px';
+      ledText.textContent = 'Arahkan capit ke hadiah & tekan DROP!';
+      btnLeft.disabled = false;
+      btnRight.disabled = false;
+      btnDrop.disabled = false;
+
+      // Reset posisi, tampilan, dan animasi denyut kado Ucapan Natal
+      const cardPrize = document.getElementById('prize2');
+      cardPrize.classList.remove('grabbed');
+      cardPrize.style.transition = 'none';
+      cardPrize.style.transform = '';
+      cardPrize.style.opacity = '1';
+      cardPrize.style.animation = '';
+      requestAnimationFrame(() => {
+        cardPrize.style.transition = 'transform 0.55s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.35s ease';
+      });
+
+      // Reset halaman majalah ke awal (Cover)
+      currentPage = 0;
+      showPage(0);
+
+      // Tukar tampilan dari Majalah kembali ke Mesin Capit
+      magStage.classList.remove('visible');
+      setTimeout(() => {
+        magStage.style.display = 'none';
+        clawStage.style.display = 'flex';
+        requestAnimationFrame(() => clawStage.classList.remove('fade-out'));
+      }, 350);
+    });
+
+    // Modal Foto Polaroid
+    const photoModal = document.getElementById('photoModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCaption = document.getElementById('modalCaption');
+
+    document.querySelectorAll('.polaroid-card').forEach(card => {
+      card.addEventListener('click', () => {
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.title;
+        modalCaption.textContent = card.dataset.cap;
+        photoModal.classList.add('open');
+      });
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      photoModal.classList.remove('open');
+    });
+
+    photoModal.addEventListener('click', (e) => {
+      if (e.target === photoModal) photoModal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
